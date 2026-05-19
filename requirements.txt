@@ -1,0 +1,6 @@
+azure-functions==2.1.0
+azure-functions-runtime==1.1.0
+pyyaml==6.0.3
+httpx==0.28.1
+databricks-sdk==0.107.0
+databricks-tools-core @ git+https://github.com/databricks-solutions/ai-dev-kit.git#subdirectory=databricks-tools-core

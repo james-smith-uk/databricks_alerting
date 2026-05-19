@@ -1,0 +1,13 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+    "DATABRICKS_HOST": "https://<your-workspace>.azuredatabricks.net",
+    "DATABRICKS_TOKEN": "your-personal-access-token",
+    "SERVING_ENDPOINT_NAME": "databricks-meta-llama-3-3-70b-instruct",
+    "DATABRICKS_WAREHOUSE_ID": "your-warehouse-id",
+    "UC_CATALOG": "your-catalog",
+    "UC_SCHEMA": "alerting"
+  }
+}

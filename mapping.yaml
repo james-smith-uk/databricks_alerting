@@ -1,0 +1,51 @@
+# Target payload mapping
+#
+# This file defines the structure of the outbound webhook payload.
+# Edit freely to match the format expected by your target webhook (Teams,
+# Slack, PagerDuty, etc.).
+#
+# Placeholder syntax: {dot.notation.key}
+# Keys mirror the inbound JSON payload flattened with dot-notation, e.g.
+#   {detail.job_id}        → payload["detail"]["job_id"]
+#   {detail.run_id}        → payload["detail"]["run_id"]
+#   {detail.result_state}  → payload["detail"]["result_state"]
+#   {detail.run_page_url}  → payload["detail"]["run_page_url"]
+#   {detail.run_name}      → payload["detail"]["run_name"]
+#   {time}                 → payload["time"]  (ISO-8601 timestamp)
+#   {source}               → payload["source"]
+#
+# Special key always injected by the AI diagnosis step:
+#   {diagnosis}            → plain-text root-cause diagnosis from the LLM
+#
+# Job tags fetched from the Databricks job definition (settings.tags):
+#   {job_tags.<key>}       → value of the tag named <key>, e.g.
+#   {job_tags.team}        → payload["job_tags"]["team"]
+#   {job_tags.environment} → payload["job_tags"]["environment"]
+#   {job_tags.owner}       → payload["job_tags"]["owner"]
+#
+# Unknown placeholders are left as-is (e.g. {unknown.key}).
+
+output:
+  text: "Job *{detail.run_name}* (ID: {detail.job_id}) — run `{detail.run_id}` finished with status: *{detail.result_state}*"
+  title: "Databricks Job Alert"
+  title_link: "{detail.run_page_url}"
+  color: "danger"
+  fields:
+    - title: "Job ID"
+      value: "{detail.job_id}"
+      short: true
+    - title: "Run ID"
+      value: "{detail.run_id}"
+      short: true
+    - title: "Status"
+      value: "{detail.result_state}"
+      short: true
+    - title: "Timestamp"
+      value: "{time}"
+      short: true
+    - title: "Run Page"
+      value: "{detail.run_page_url}"
+      short: false
+    - title: "AI Diagnosis"
+      value: "{diagnosis}"
+      short: false

@@ -1,0 +1,17 @@
+[project]
+name = "functionapp-alerting"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "azure-functions==2.1.0",
+    "azure-functions-runtime==1.1.0",
+    "pyyaml==6.0.3",
+    "httpx==0.28.1",
+    "databricks-sdk==0.107.0",
+    "databricks-tools-core @ git+https://github.com/databricks-solutions/ai-dev-kit.git#subdirectory=databricks-tools-core",
+    "protobuf>=4.25,<6.0",
+]
+
+[tool.uv]
+# requirements.txt is kept in sync via: uv export --no-hashes -o requirements.txt
+# Azure Functions deployment reads requirements.txt directly.

@@ -1,0 +1,14 @@
+.git*
+.venv
+.databricks
+__pycache__
+*.pyc
+*.pyo
+local.settings.json
+terraform/
+.terraform/
+*.tfstate
+*.tfstate.*
+README.md
+app.yaml
+databricks.yml

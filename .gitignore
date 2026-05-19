@@ -1,0 +1,17 @@
+# Python
+uv.lock
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Azure Functions local settings (contains secrets)
+local.settings.json
+
+# Terraform
+terraform/
+
+# Databricks CLI state
+.databricks/
